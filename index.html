@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Echo AI</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #121212; color: #fff; max-width: 600px; margin: 40px auto; padding: 0 20px; }
+    h1 { text-align: center; color: #60a5fa; }
+    #chat-box { height: 400px; overflow-y: auto; border: 1px solid #333; border-radius: 10px; padding: 15px; background: #1e1e1e; margin-bottom: 15px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { padding: 10px 14px; border-radius: 10px; max-width: 80%; line-height: 1.4; }
+    .user { background: #2563eb; align-self: flex-end; }
+    .echo { background: #2e2e2e; align-self: flex-start; }
+    form { display: flex; gap: 10px; }
+    input { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #333; background: #1e1e1e; color: white; font-size: 16px; }
+    button { padding: 12px 20px; border-radius: 8px; border: none; background: #2563eb; color: white; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Echo AI</h1>
+  <div id="chat-box">
+    <div class="msg echo">Hi! I'm Echo. How can I help you today?</div>
+  </div>
+  <form id="chat-form">
+    <input type="text" id="user-input" placeholder="Message Echo..." required autocomplete="off" />
+    <button type="submit">Send</button>
+  </form>
+
+  <script>
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("user-input");
+    const chatBox = document.getElementById("chat-box");
+
+    function addMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const message = input.value.trim();
+      if (!message) return;
+
+      addMessage(message, "user");
+      input.value = "";
+
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message }),
+      });
+      const data = await res.json();
+      addMessage(data.reply || data.error, "echo");
+    });
+  </script>
+</body>
+</html>
