@@ -1,11 +1,12 @@
 {
-  "name": "my-custom-ai",
+  "name": "echo-ai",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "start": "node bot.js"
+    "start": "node server.js"
   },
   "dependencies": {
-    "@google/genai": "latest"
+    "@google/genai": "latest",
+    "express": "^4.21.0"
   }
 }
